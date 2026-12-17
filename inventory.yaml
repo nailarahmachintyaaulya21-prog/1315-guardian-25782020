@@ -1,0 +1,30 @@
+all:
+  vars:
+    ansible_user: naila
+    ansible_password: polinela
+    ansible_become: true
+    ansible_become_method: enable
+    ansible_become_password: polinela
+    ansible_connection: ansible.netcommon.network_cli
+    ansible_network_os: cisco.ios.ios
+
+  children:
+    routers:
+      hosts:
+        R1:
+          ansible_host: 192.168.10.2
+
+    switches:
+      hosts:
+        CORE:
+          ansible_host: 192.168.10.8
+        S1:
+          ansible_host: 192.168.10.3
+        S2:
+          ansible_host: 192.168.10.4
+        S3:
+          ansible_host: 192.168.10.5
+        S4:
+          ansible_host: 192.168.10.6
+        S5:
+          ansible_host: 192.168.10.7
